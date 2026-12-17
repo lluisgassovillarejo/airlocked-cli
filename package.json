@@ -1,0 +1,49 @@
+{
+  "name": "airlocked",
+  "version": "0.1.0",
+  "description": "Compare public IP exits from a local terminal or agent skill with privacy-preserving JSON for CI.",
+  "license": "MIT",
+  "author": "Lluis Gasso LLC",
+  "type": "module",
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "bin": {
+    "airlocked": "skills/airlocked-exit/scripts/airlocked.mjs"
+  },
+  "files": [
+    "skills/airlocked-exit/SKILL.md",
+    "skills/airlocked-exit/agents/openai.yaml",
+    "skills/airlocked-exit/scripts/airlocked.mjs",
+    "skills/airlocked-exit/scripts/probe.mjs",
+    "SECURITY.md"
+  ],
+  "scripts": {
+    "test": "node --test test/cli.test.mjs",
+    "verify": "npm test && node tools/verify-pack.mjs",
+    "bundle": "npm run verify && npm pack --offline --ignore-scripts && python tools/bundle.py",
+    "prepublishOnly": "npm run verify"
+  },
+  "keywords": [
+    "vpn",
+    "cli",
+    "ip",
+    "ipv6",
+    "privacy",
+    "agent-skills",
+    "claude-code",
+    "codex"
+  ],
+  "homepage": "https://getairlocked.com/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lluisgassovillarejo/airlocked-cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lluisgassovillarejo/airlocked-cli/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

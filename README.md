@@ -1,0 +1,79 @@
+# Airlocked
+
+**Did switching VPN servers change the public IP that this terminal uses?**
+
+Airlocked takes two fresh HTTPS readings and compares them on your device. No account, VPN credentials or runtime dependencies. The same code runs from the command line and from the included agent skill.
+
+## Try it
+
+Use Node.js 22.16 or newer in a terminal on the device you want to check. From the source directory, run:
+
+```sh
+node skills/airlocked-exit/scripts/airlocked.mjs compare
+```
+
+Wait for **A ready**, switch servers in your VPN app, wait for it to reconnect, then press Enter. Keep the same connection for a repeatability check. You can leave your VPN on throughout.
+
+You can also install the local release archive with `npm install --global ./airlocked-0.1.0.tgz`. After publication on npm, the equivalent one-off command for this version is `npx airlocked@0.1.0 compare`. Check the package owner and repository before installing from a registry.
+
+| Command | What it tells you |
+| --- | --- |
+| `airlocked check` | Whether Airlocked saw a fresh public exit, and its IP family |
+| `airlocked ipv4` or `airlocked ipv6` | Whether the corresponding measurement endpoint is reachable with that family |
+| `airlocked country --expect DE` | Whether the estimated exit country matches Germany |
+| `airlocked compare --family 4` | Whether the two IPv4 addresses match |
+| `airlocked compare --wait 45 --expect changed` | Whether the second reading differs after a 45-second window |
+| `airlocked monitor --count 4 --interval 10 --expect same` | Whether the address stayed the same at all four observations |
+| `airlocked guide` | Offline list of links to browser checks and explanations |
+
+Add `--json` after the command for machine-readable output. Add `--family 4` or `--family 6` to check, country, compare or monitor to fix the endpoint. Country accepts a two-letter country code. Monitor takes 2–12 readings separated by 5–60 seconds. The first reading is immediate. Timed compare accepts 1–600 seconds. Without a live terminal, use a timed comparison.
+
+## Automate a check
+
+```sh
+airlocked monitor --family 4 --count 3 --interval 10 --expect same --json
+```
+
+Example output for an unchanged route:
+
+```json
+{"schema":1,"scope":"terminal","command":"monitor","family":"IPv4","result":"same_ip","changes":0,"expected":"same","matched":true,"samples":3}
+```
+
+| Exit | Meaning |
+| --- | --- |
+| 0 | Measurement completed and any supplied expectation matched |
+| 1 | Inconclusive. Check `reason` before retrying |
+| 2 | Invalid arguments or missing timer for non-interactive comparison |
+| 3 | Valid reading that missed an explicit expectation |
+
+Progress goes to stderr. A measurement writes one final object to stdout with `--json`. A cancelled process may produce no object. A missing object is never a pass. A runner in CI measures the runner's connection. Use a runner on the target network for route checks.
+
+A monitor counts adjacent changes, including a return to the original exit. It cannot detect changes between samples. A single failed sample makes the run inconclusive. Stop with Ctrl+C. There is no background service.
+
+## Use the skill locally
+
+The directory `skills/airlocked-exit` contains a portable `SKILL.md` and the entire command. Inspect the source first. Copy the folder into a supported skills location, keeping the scripts alongside the instructions. Avoid overwriting an existing copy.
+
+- [Codex](https://learn.chatgpt.com/docs/build-skills) supports local skills, including a project folder at `.agents/skills/airlocked-exit`. Invoke `$airlocked-exit`.
+- [Claude Code](https://code.claude.com/docs/en/skills) supports a project folder at `.claude/skills/airlocked-exit`. Invoke `/airlocked-exit`.
+
+Try “Check whether switching VPN servers changes my terminal’s public IPv4 address. Wait for me between measurements.” If the host cannot keep an interactive command open, use the terminal directly. Only share reduced output you are comfortable sending to the assistant.
+
+## What a result means
+
+The server observes a public address for each request. Different addresses establish a change. Servers may share an exit, and network changes can have causes unrelated to a VPN. A browser extension, split tunnel, proxy, container or remote shell can use a different path. Try the [browser comparison](https://getairlocked.com/tests/change?via=cli) on the same device to check that path separately.
+
+A country estimate describes the network exit. It can be inaccurate. A failed IPv6 request alone cannot diagnose a leak. This tool cannot certify encryption, anonymity, continuous protection or coverage of other applications.
+
+## Privacy
+
+Each requested sample contacts one of `check.getairlocked.com`, `v4.getairlocked.com` or `v6.getairlocked.com` over HTTPS. The service sees the source IP and normal connection metadata. The CLI compares addresses in memory and never writes them to a file or the output. It prints a country only for the country command. No cookies, advertising IDs, analytics calls, install scripts or third-party IP APIs. The optional guide prints links locally. Following one can count a tagged page view. The links contain no measurement data.
+
+[Privacy](https://getairlocked.com/privacy) · [Method](https://getairlocked.com/how-it-works) · [Security](SECURITY.md) · [IP data by DB-IP](https://db-ip.com/)
+
+## Development
+
+Run `npm ci --ignore-scripts --offline` and `npm run verify` in a source checkout. The suite stubs network responses. The packaging test checks an allowlist, installs the tarball offline into a temporary directory and exercises its executable. No live probe is needed for CI.
+
+MIT license for the client and skill. The hosted service is separate.

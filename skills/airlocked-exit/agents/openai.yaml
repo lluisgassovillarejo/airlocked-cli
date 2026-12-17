@@ -1,0 +1,4 @@
+interface:
+  display_name: "Airlocked"
+  short_description: "Check a terminal exit before and after a VPN switch"
+  default_prompt: "Use $airlocked-exit to compare my terminal’s public IP before and after I switch VPN servers."
