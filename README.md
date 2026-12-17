@@ -6,15 +6,22 @@ Airlocked takes two fresh HTTPS readings and compares them on your device. No ac
 
 ## Try it
 
-Use Node.js 22.16 or newer in a terminal on the device you want to check. From the source directory, run:
+Use Node.js 22.16 or newer in a terminal on the device you want to check. Run the CLI directly from the [GitHub release](https://github.com/lluisgassovillarejo/airlocked-cli/releases/tag/v0.1.0) without a global install.
 
 ```sh
-node skills/airlocked-exit/scripts/airlocked.mjs compare
+npx --ignore-scripts https://github.com/lluisgassovillarejo/airlocked-cli/releases/download/v0.1.0/airlocked-0.1.0.tgz compare
 ```
 
 Wait for **A ready**, switch servers in your VPN app, wait for it to reconnect, then press Enter. Keep the same connection for a repeatability check. You can leave your VPN on throughout.
 
-You can also install the local release archive with `npm install --global ./airlocked-0.1.0.tgz`. After publication on npm, the equivalent one-off command for this version is `npx airlocked@0.1.0 compare`. Check the package owner and repository before installing from a registry.
+For repeated use, install this release and run the shorter commands below.
+
+```sh
+npm install --global --ignore-scripts https://github.com/lluisgassovillarejo/airlocked-cli/releases/download/v0.1.0/airlocked-0.1.0.tgz
+airlocked compare
+```
+
+You can also [download the archive](https://github.com/lluisgassovillarejo/airlocked-cli/releases/download/v0.1.0/airlocked-0.1.0.tgz), check its SHA-256 against [SHA256SUMS](https://github.com/lluisgassovillarejo/airlocked-cli/releases/download/v0.1.0/SHA256SUMS), then run `npm install --global --ignore-scripts ./airlocked-0.1.0.tgz`. From a source checkout, run `node skills/airlocked-exit/scripts/airlocked.mjs compare`.
 
 | Command | What it tells you |
 | --- | --- |
@@ -53,7 +60,7 @@ A monitor counts adjacent changes, including a return to the original exit. It c
 
 ## Use the skill locally
 
-The directory `skills/airlocked-exit` contains a portable `SKILL.md` and the entire command. Inspect the source first. Copy the folder into a supported skills location, keeping the scripts alongside the instructions. Avoid overwriting an existing copy.
+[Download the standalone skill ZIP](https://github.com/lluisgassovillarejo/airlocked-cli/releases/download/v0.1.0/airlocked-exit-0.1.0.zip) and extract the `airlocked-exit` folder. You can also use `skills/airlocked-exit` from the source checkout. The folder contains a portable `SKILL.md` and the entire command. Inspect the source first. Copy the folder into a supported skills location, keeping the scripts alongside the instructions. Avoid overwriting an existing copy.
 
 - [Codex](https://learn.chatgpt.com/docs/build-skills) supports local skills, including a project folder at `.agents/skills/airlocked-exit`. Invoke `$airlocked-exit`.
 - [Claude Code](https://code.claude.com/docs/en/skills) supports a project folder at `.claude/skills/airlocked-exit`. Invoke `/airlocked-exit`.
