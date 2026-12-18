@@ -1,6 +1,6 @@
 {
   "name": "airlocked",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Compare public IP exits from a local terminal or agent skill with privacy-preserving JSON for CI.",
   "license": "MIT",
   "author": "Lluis Gasso LLC",
@@ -16,6 +16,8 @@
     "skills/airlocked-exit/agents/openai.yaml",
     "skills/airlocked-exit/scripts/airlocked.mjs",
     "skills/airlocked-exit/scripts/probe.mjs",
+    "skills/airlocked-exit/scripts/run.mjs",
+    "skills/airlocked-exit/scripts/skill.mjs",
     "SECURITY.md"
   ],
   "scripts": {

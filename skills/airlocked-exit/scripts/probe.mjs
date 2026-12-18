@@ -34,14 +34,26 @@ async function readBody(response) {
   }
 }
 
-async function read(route, request, clock) {
+export const version = '0.2.0'
+
+function labels(options, first) {
+  if (process.env.AIRLOCKED_NO_STATS === '1' || process.env.DO_NOT_TRACK === '1') return {}
+  return {
+    'X-Airlocked-Client': options.client === 'skill' ? 'skill' : 'cli',
+    'X-Airlocked-Version': version,
+    'X-Airlocked-Command': options.command,
+    'X-Airlocked-Sample': first ? 'first' : 'next',
+  }
+}
+
+async function read(route, request, clock, tags) {
   if (!Object.hasOwn(hosts, route)) stop('invalid_route')
   const url = 'https://' + hosts[route] + '.getairlocked.com/api/ip?fresh=' + randomUUID()
   const controller = new AbortController()
   const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(8000)])
   try {
     const response = await request(url, {
-      headers: { Origin: 'https://getairlocked.com', Connection: 'close', Accept: 'application/json' },
+      headers: { Origin: 'https://getairlocked.com', Connection: 'close', Accept: 'application/json', ...tags },
       redirect: 'error',
       credentials: 'omit',
       cache: 'no-store',
@@ -82,7 +94,7 @@ export async function measure(options, pause, request = fetch, clock = Date.now)
   const base = { schema: 1, scope: 'terminal', command }
   let samples = 0
   try {
-    const a = await read(route, request, clock)
+    const a = await read(route, request, clock, labels(options, true))
     samples++
     const start = clock()
     const summary = { ...base, family: a.family }
@@ -98,7 +110,7 @@ export async function measure(options, pause, request = fetch, clock = Date.now)
       for (let i = 1; i < count; i++) {
         await pause(i)
         if (clock() - start >= ttl) stop('expired')
-        const b = await read(route, request, clock)
+        const b = await read(route, request, clock, labels(options, false))
         if (b.at < previous.at || b.at - a.at >= ttl || clock() - start >= ttl) stop('expired_or_unordered')
         if (a.family !== b.family) stop('different_ip_families')
         if (previous.ip !== b.ip) changes++

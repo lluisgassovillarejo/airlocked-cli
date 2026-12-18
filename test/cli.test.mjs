@@ -116,6 +116,10 @@ test('only the selected Airlocked host receives each fresh request', async () =>
           Origin: 'https://getairlocked.com',
           Connection: 'close',
           Accept: 'application/json',
+          'X-Airlocked-Client': 'cli',
+          'X-Airlocked-Version': manifest.version,
+          'X-Airlocked-Command': 'compare',
+          'X-Airlocked-Sample': urls.size % 2 ? 'next' : 'first',
         })
         urls.add(url)
         return Response.json(route === 'ipv6' ? v6 : a)
@@ -215,5 +219,27 @@ test('interactive comparison prompts between two fresh samples and handles a clo
     assert.match(p.stderr, /A ready/)
     assert.equal(JSON.parse(p.stdout).result, expected)
     assert.doesNotMatch(p.stderr + p.stdout, /192\.0\.2|DO_NOT_LOG/)
+  }
+})
+
+test('skill attribution and opt-out do not change results or send a third request', async () => {
+  const old = process.env.AIRLOCKED_NO_STATS
+  try {
+    for (const disabled of [false, true]) {
+      process.env.AIRLOCKED_NO_STATS = disabled ? '1' : '0'
+      const seen = []
+      const result = await measure({ ...settings, client: 'skill', expect: 'same' }, async () => {},
+        async (_, init) => { seen.push(init.headers); return Response.json(a) }, () => now)
+      assert.equal(result.matched, true)
+      assert.equal(seen.length, 2)
+      for (const headers of seen) {
+        assert.equal(headers['X-Airlocked-Client'], disabled ? undefined : 'skill')
+        assert.equal(Object.keys(headers).length, disabled ? 3 : 7)
+        assert.ok(!JSON.stringify(headers).includes('same'))
+      }
+    }
+  } finally {
+    if (old === undefined) delete process.env.AIRLOCKED_NO_STATS
+    else process.env.AIRLOCKED_NO_STATS = old
   }
 })

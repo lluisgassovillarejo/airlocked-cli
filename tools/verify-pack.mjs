@@ -32,6 +32,8 @@ try {
     'skills/airlocked-exit/agents/openai.yaml',
     'skills/airlocked-exit/scripts/airlocked.mjs',
     'skills/airlocked-exit/scripts/probe.mjs',
+    'skills/airlocked-exit/scripts/run.mjs',
+    'skills/airlocked-exit/scripts/skill.mjs',
   ]
   assert.deepEqual(pack.files.map((f) => f.path).sort(), allowed.sort())
   assert.equal(pack.bundled.length, 0)

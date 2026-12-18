@@ -13,7 +13,7 @@ stem = 'airlocked-' + version
 dist = root / 'dist'
 dist.mkdir(exist_ok=True)
 base = 'skills/airlocked-exit/'
-skill = ['SKILL.md', 'agents/openai.yaml', 'scripts/airlocked.mjs', 'scripts/probe.mjs']
+skill = ['SKILL.md', 'agents/openai.yaml', 'scripts/airlocked.mjs', 'scripts/probe.mjs', 'scripts/run.mjs', 'scripts/skill.mjs']
 npm_files = ['LICENSE', 'README.md', 'SECURITY.md', 'package.json'] + [base + f for f in skill]
 source = npm_files + ['package-lock.json', '.github/workflows/ci.yml', '.gitattributes',
                       '.gitignore', 'tools/verify-pack.mjs', 'tools/bundle.py', 'test/cli.test.mjs',

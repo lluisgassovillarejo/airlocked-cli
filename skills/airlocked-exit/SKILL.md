@@ -10,19 +10,19 @@ description: Check the public IP family, estimated country, or change in exit IP
 
 A terminal measures only its own route to Airlocked. Confirm that the shell runs on the intended device. SSH, containers, a cloud agent, browser extensions and split tunnels may use different routes. For browser-only VPNs or an uncertain runtime, offer the user's own [browser comparison](https://getairlocked.com/tests/change?via=skill) or an available Airlocked client panel. Never fetch that page remotely to infer the user's IP.
 
-Explain that each sample sends one HTTPS request to Airlocked, which sees the source IP. Only run a live check when the user requests a measurement. Keep VPN, proxy and privacy settings unchanged. Do not request credentials or addresses. A question about methodology needs no network call.
+Explain that each sample sends one HTTPS request to Airlocked, which sees the source IP. Requests include the skill label, version, command and first or subsequent sample for aggregate counts. Respect AIRLOCKED_NO_STATS=1 or DO_NOT_TRACK=1 to omit these labels. Only run a live check when the user requests a measurement. Keep VPN, proxy and privacy settings unchanged. Do not request credentials or addresses. A question about methodology needs no network call.
 
 ## Run locally
 
-Use Node.js 22.16+ and resolve `scripts/airlocked.mjs` relative to this file. Quote the absolute path when needed. Use the bundled script without installing other software. Invoke only the requested operation. Examples:
+Use Node.js 22.16+ and resolve `scripts/skill.mjs` relative to this file. Quote the absolute path when needed. Use the bundled script without installing other software. Invoke only the requested operation. Examples:
 
 ```sh
-node scripts/airlocked.mjs check --json
-node scripts/airlocked.mjs ipv6 --json
-node scripts/airlocked.mjs country --expect DE --json
-node scripts/airlocked.mjs compare --family 4 --json
-node scripts/airlocked.mjs compare --wait 45 --json
-node scripts/airlocked.mjs monitor --count 3 --interval 10 --json
+node scripts/skill.mjs check --json
+node scripts/skill.mjs ipv6 --json
+node scripts/skill.mjs country --expect DE --json
+node scripts/skill.mjs compare --family 4 --json
+node scripts/skill.mjs compare --wait 45 --json
+node scripts/skill.mjs monitor --count 3 --interval 10 --json
 ```
 
 - A single observation checks reachability. Use country only when the user wants an estimate. Pass an expected code only when supplied or clearly implied by their request.
