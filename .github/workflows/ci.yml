@@ -12,6 +12,10 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
         node: ['22.16.0', '24']
+        # Both supported runtimes share a macOS runner to avoid waiting for a second host.
+        exclude:
+          - os: macos-latest
+            node: '24'
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     steps:
@@ -25,3 +29,15 @@ jobs:
       - run: npm ci --ignore-scripts --offline --no-audit --no-fund
       - run: npm run verify
       - run: npm pack --dry-run --ignore-scripts --offline
+      - name: Switch the same Mac to Node 24
+        if: runner.os == 'macOS'
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Verify Node 24 on macOS
+        if: runner.os == 'macOS'
+        run: |
+          npm ci --ignore-scripts --offline --no-audit --no-fund
+          npm run verify
+          npm pack --dry-run --ignore-scripts --offline
