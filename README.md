@@ -6,10 +6,10 @@ Airlocked takes two fresh HTTPS readings and compares them on your device. No ac
 
 ## Try it
 
-Use Node.js 22.16 or newer in a terminal on the device you want to check. Run the CLI directly from the [GitHub release](https://github.com/lluisgassovillarejo/airlocked-cli/releases/tag/v0.1.0) without a global install.
+Use Node.js 22.16 or newer in a terminal on the device you want to check. Run the CLI directly from [npm](https://www.npmjs.com/package/airlocked/v/0.1.0) without a global install.
 
 ```sh
-npx --ignore-scripts https://github.com/lluisgassovillarejo/airlocked-cli/releases/download/v0.1.0/airlocked-0.1.0.tgz compare
+npx --ignore-scripts airlocked@0.1.0 compare
 ```
 
 Wait for **A ready**, switch servers in your VPN app, wait for it to reconnect, then press Enter. Keep the same connection for a repeatability check. You can leave your VPN on throughout.
@@ -17,7 +17,7 @@ Wait for **A ready**, switch servers in your VPN app, wait for it to reconnect, 
 For repeated use, install this release and run the shorter commands below.
 
 ```sh
-npm install --global --ignore-scripts https://github.com/lluisgassovillarejo/airlocked-cli/releases/download/v0.1.0/airlocked-0.1.0.tgz
+npm install --global --ignore-scripts airlocked@0.1.0
 airlocked compare
 ```
 
@@ -60,7 +60,11 @@ A monitor counts adjacent changes, including a return to the original exit. It c
 
 ## Use the skill locally
 
-[Download the standalone skill ZIP](https://github.com/lluisgassovillarejo/airlocked-cli/releases/download/v0.1.0/airlocked-exit-0.1.0.zip) and extract the `airlocked-exit` folder. You can also use `skills/airlocked-exit` from the source checkout. The folder contains a portable `SKILL.md` and the entire command. Inspect the source first. Copy the folder into a supported skills location, keeping the scripts alongside the instructions. Avoid overwriting an existing copy.
+The [npm package](https://www.npmjs.com/package/airlocked/v/0.1.0) includes the skill. Enable it separately in your agent.
+
+1. After a global install, run `npm root --global` and open `airlocked/skills/airlocked-exit` under that directory. You can also [download the standalone skill ZIP](https://github.com/lluisgassovillarejo/airlocked-cli/releases/download/v0.1.0/airlocked-exit-0.1.0.zip) and extract it, or use `skills/airlocked-exit` from the source checkout.
+2. Inspect `SKILL.md` and the scripts. Copy the whole `airlocked-exit` folder into a trusted project, keeping the files together. Avoid overwriting an existing copy.
+3. Invoke the skill in your agent.
 
 - [Codex](https://learn.chatgpt.com/docs/build-skills) supports local skills, including a project folder at `.agents/skills/airlocked-exit`. Invoke `$airlocked-exit`.
 - [Claude Code](https://code.claude.com/docs/en/skills) supports a project folder at `.claude/skills/airlocked-exit`. Invoke `/airlocked-exit`.
