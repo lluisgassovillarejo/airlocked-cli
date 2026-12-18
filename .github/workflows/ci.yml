@@ -10,11 +10,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest, macos-15-intel]
         node: ['22.16.0', '24']
         # Both supported runtimes share a macOS runner to avoid waiting for a second host.
         exclude:
-          - os: macos-latest
+          - os: macos-15-intel
             node: '24'
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
