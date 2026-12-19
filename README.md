@@ -4,6 +4,8 @@
 
 Airlocked takes two fresh HTTPS readings and compares them on your device. No account, VPN credentials or runtime dependencies. The same code runs from the command line and from the included agent skill.
 
+**Checking a browser as well?** [Test your VPN exit country in Airlocked](https://getairlocked.com/tests/country?via=github). Choose the country you expect and select **Check country**. To compare two servers, keep your VPN on, select **Compare connections**, switch servers and select **Measure B** in the same tab. A browser extension or split tunnel can give the browser and terminal different exits.
+
 ## Try it
 
 Use Node.js 22.16 or newer in a terminal on the device you want to check. Run the CLI directly from [npm](https://www.npmjs.com/package/airlocked/v/0.2.0) without a global install.
