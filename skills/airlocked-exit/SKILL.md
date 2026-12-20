@@ -10,7 +10,7 @@ description: Check the public IP family, estimated country, or change in exit IP
 
 A terminal measures only its own route to Airlocked. Confirm that the shell runs on the intended device. SSH, containers, a cloud agent, browser extensions and split tunnels may use different routes. For browser-only VPNs or an uncertain runtime, offer the user's own [browser comparison](https://getairlocked.com/tests/change?via=skill) or an available Airlocked client panel. Never fetch that page remotely to infer the user's IP.
 
-Explain that each sample sends one HTTPS request to Airlocked, which sees the source IP. Requests include the skill label, version, command and first or subsequent sample for aggregate counts. Respect AIRLOCKED_NO_STATS=1 or DO_NOT_TRACK=1 to omit these labels. Only run a live check when the user requests a measurement. Keep VPN, proxy and privacy settings unchanged. Do not request credentials or addresses. A question about methodology needs no network call.
+Explain that each sample sends one HTTPS request to Airlocked, which sees the source IP. Requests include the skill label, version, command and first or subsequent sample for aggregate counts. The first sample also labels the build source (npm, github or skill). AIRLOCKED_NO_SOURCE=1 omits the source. Respect AIRLOCKED_NO_STATS=1 or DO_NOT_TRACK=1 to omit these labels. Only run a live check when the user requests a measurement. Keep VPN, proxy and privacy settings unchanged. Do not request credentials or addresses. A question about methodology needs no network call.
 
 ## Run locally
 

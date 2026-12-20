@@ -120,6 +120,7 @@ test('only the selected Airlocked host receives each fresh request', async () =>
           'X-Airlocked-Version': manifest.version,
           'X-Airlocked-Command': 'compare',
           'X-Airlocked-Sample': urls.size % 2 ? 'next' : 'first',
+          ...(urls.size % 2 ? {} : { 'X-Airlocked-Source': 'github' }),
         })
         urls.add(url)
         return Response.json(route === 'ipv6' ? v6 : a)
@@ -232,14 +233,34 @@ test('skill attribution and opt-out do not change results or send a third reques
         async (_, init) => { seen.push(init.headers); return Response.json(a) }, () => now)
       assert.equal(result.matched, true)
       assert.equal(seen.length, 2)
-      for (const headers of seen) {
+      for (const [index, headers] of seen.entries()) {
         assert.equal(headers['X-Airlocked-Client'], disabled ? undefined : 'skill')
-        assert.equal(Object.keys(headers).length, disabled ? 3 : 7)
+        assert.equal(headers['X-Airlocked-Source'], disabled || index > 0 ? undefined : 'github')
+        assert.equal(Object.keys(headers).length, disabled ? 3 : index === 0 ? 8 : 7)
         assert.ok(!JSON.stringify(headers).includes('same'))
       }
     }
   } finally {
     if (old === undefined) delete process.env.AIRLOCKED_NO_STATS
     else process.env.AIRLOCKED_NO_STATS = old
+  }
+})
+
+test('source-only opt-out and Do Not Track apply before making requests', async () => {
+  for (const name of ['AIRLOCKED_NO_SOURCE', 'DO_NOT_TRACK']) {
+    const old = process.env[name]
+    try {
+      process.env[name] = '1'
+      const seen = []
+      const result = await measure({ ...settings, count: 1, command: 'check' }, async () => {},
+        async (_, init) => { seen.push(init.headers); return Response.json(a) }, () => now)
+      assert.equal(result.samples, 1)
+      assert.equal(seen.length, 1)
+      assert.equal(seen[0]['X-Airlocked-Source'], undefined)
+      assert.equal(seen[0]['X-Airlocked-Client'], name === 'DO_NOT_TRACK' ? undefined : 'cli')
+    } finally {
+      if (old === undefined) delete process.env[name]
+      else process.env[name] = old
+    }
   }
 })

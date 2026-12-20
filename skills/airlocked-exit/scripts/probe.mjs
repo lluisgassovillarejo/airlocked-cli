@@ -34,7 +34,10 @@ async function readBody(response) {
   }
 }
 
-export const version = '0.2.0'
+export const version = '0.3.0'
+// Stamped when packing the registry tarball and standalone skill ZIP.
+// This describes the build, even if it is copied or installed elsewhere.
+const distribution = 'github'
 
 function labels(options, first) {
   if (process.env.AIRLOCKED_NO_STATS === '1' || process.env.DO_NOT_TRACK === '1') return {}
@@ -43,6 +46,7 @@ function labels(options, first) {
     'X-Airlocked-Version': version,
     'X-Airlocked-Command': options.command,
     'X-Airlocked-Sample': first ? 'first' : 'next',
+    ...(first && process.env.AIRLOCKED_NO_SOURCE !== '1' ? { 'X-Airlocked-Source': distribution } : {}),
   }
 }
 

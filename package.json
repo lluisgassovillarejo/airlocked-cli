@@ -1,6 +1,6 @@
 {
   "name": "airlocked",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Compare public IP exits from a local terminal or agent skill with privacy-preserving JSON for CI.",
   "license": "MIT",
   "author": "Lluis Gasso LLC",

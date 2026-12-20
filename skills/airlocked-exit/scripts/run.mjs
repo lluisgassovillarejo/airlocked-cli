@@ -22,7 +22,8 @@ Monitor takes 2–12 samples, 5–60 seconds apart. Press Ctrl+C to stop.
 Exit codes  0 completed  ·  1 inconclusive  ·  2 usage error  ·  3 expectation missed
 
 Each sample exposes the source IP to Airlocked. The CLI never outputs the IP.
-Each request includes client, version, command and sample stage unless AIRLOCKED_NO_STATS=1.
+Requests label client, version, command and sample stage. The first also labels the build source.
+AIRLOCKED_NO_SOURCE=1 omits the source. AIRLOCKED_NO_STATS=1 or DO_NOT_TRACK=1 omits all labels.
 A terminal reading cannot establish VPN encryption or coverage of other apps.`
 
 const guides = [
