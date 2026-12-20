@@ -8,22 +8,22 @@ Airlocked takes two fresh HTTPS readings and compares them on your device. No ac
 
 ## Try it
 
-Use Node.js 22.16 or newer in a terminal on the device you want to check. Run the CLI directly from [npm](https://www.npmjs.com/package/airlocked/v/0.3.0) without a global install.
+Use Node.js 22.16 or newer in a terminal on the device you want to check. Run the latest version published to [npm](https://www.npmjs.com/package/airlocked) without a global install.
 
 ```sh
-npx --ignore-scripts airlocked@0.3.0 compare
+npx --ignore-scripts airlocked@latest compare
 ```
 
 Wait for **A ready**, switch servers in your VPN app, wait for it to reconnect, then press Enter. Keep the same connection for a repeatability check. You can leave your VPN on throughout.
 
-For repeated use, install this release and run the shorter commands below.
+For repeated use, install the npm package and run the shorter commands below.
 
 ```sh
-npm install --global --ignore-scripts airlocked@0.3.0
+npm install --global --ignore-scripts airlocked@latest
 airlocked compare
 ```
 
-You can also [download the archive](https://github.com/lluisgassovillarejo/airlocked-cli/releases/download/v0.3.0/airlocked-0.3.0.tgz), check its SHA-256 against [SHA256SUMS](https://github.com/lluisgassovillarejo/airlocked-cli/releases/download/v0.3.0/SHA256SUMS), then run `npm install --global --ignore-scripts ./airlocked-0.3.0.tgz`. From a source checkout, run `node skills/airlocked-exit/scripts/airlocked.mjs compare`.
+For version 0.3.0 from GitHub, [download the archive](https://github.com/lluisgassovillarejo/airlocked-cli/releases/download/v0.3.0/airlocked-0.3.0.tgz), check its SHA-256 against [SHA256SUMS](https://github.com/lluisgassovillarejo/airlocked-cli/releases/download/v0.3.0/SHA256SUMS), then run `npm install --global --ignore-scripts ./airlocked-0.3.0.tgz`. From a source checkout, run `node skills/airlocked-exit/scripts/airlocked.mjs compare`.
 
 | Command | What it tells you |
 | --- | --- |
@@ -62,7 +62,7 @@ A monitor counts adjacent changes, including a return to the original exit. It c
 
 ## Use the skill locally
 
-The [npm package](https://www.npmjs.com/package/airlocked/v/0.3.0) includes the skill. Enable it separately in your agent.
+The [npm package](https://www.npmjs.com/package/airlocked) includes the skill. Enable it separately in your agent.
 
 1. After a global install, run `npm root --global` and open `airlocked/skills/airlocked-exit` under that directory. You can also [download the standalone skill ZIP](https://github.com/lluisgassovillarejo/airlocked-cli/releases/download/v0.3.0/airlocked-exit-0.3.0.zip) and extract it, or use `skills/airlocked-exit` from the source checkout.
 2. Inspect `SKILL.md` and the scripts. Copy the whole `airlocked-exit` folder into a trusted project, keeping the files together. Avoid overwriting an existing copy.
@@ -81,7 +81,7 @@ A country estimate describes the network exit. It can be inaccurate. A failed IP
 
 ## Privacy
 
-Each requested sample contacts one of `check.getairlocked.com`, `v4.getairlocked.com` or `v6.getairlocked.com` over HTTPS. The service sees the source IP and normal connection metadata. The CLI compares addresses in memory and never writes them to a file or the output. It prints a country only for the country command. Each measurement can include the entry point (CLI or skill), release, command and sample stage. The first request also reports the build source (`npm` for the registry package, `github` for source and GitHub CLI archives, or `skill` for the standalone skill ZIP). A copy retains its original label. Set `AIRLOCKED_NO_SOURCE=1` to omit just the source. Set `AIRLOCKED_NO_STATS=1` or `DO_NOT_TRACK=1` to omit them. No installation ID, expected country, result, test parameters or prompt is included. There are no cookies, extra analytics requests, install scripts or third-party IP APIs. The optional guide prints links locally. Following one can count a tagged page view. The links contain no measurement data.
+Each requested sample contacts one of `check.getairlocked.com`, `v4.getairlocked.com` or `v6.getairlocked.com` over HTTPS. The service sees the source IP and normal connection metadata. The CLI compares addresses in memory and never writes them to a file or the output. It prints a country only for the country command. Each measurement can include the entry point (CLI or skill), release, command and sample stage. Starting with version 0.3.0, the first request also reports the build source (`npm` for the registry package, `github` for source and GitHub CLI archives, or `skill` for the standalone skill ZIP). A copy retains its original label. Set `AIRLOCKED_NO_SOURCE=1` to omit just the source. Set `AIRLOCKED_NO_STATS=1` or `DO_NOT_TRACK=1` to omit them. No installation ID, expected country, result, test parameters or prompt is included. There are no cookies, extra analytics requests, install scripts or third-party IP APIs. The optional guide prints links locally. Following one can count a tagged page view. The links contain no measurement data.
 
 [Privacy](https://getairlocked.com/privacy) · [Method](https://getairlocked.com/how-it-works) · [Security](SECURITY.md) · [IP data by DB-IP](https://db-ip.com/)
 
